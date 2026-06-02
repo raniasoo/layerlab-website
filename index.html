@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>레이어랩 건축사사무소 · LAYERLAB Architecture</title>
+<meta name="description" content="AI 건축설계 기술과 풍부한 실무 경험의 결합. 사업성 검토부터 설계·감리까지 — 레이어랩 건축사사무소." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --charcoal:#2C3E50;
+  --deep:#1a2836;
+  --olive:#7C9A6E;
+  --olive-dark:#5d7d4f;
+  --brown:#8B6F47;
+  --cream:#F5F0EB;
+  --warm-white:#FAF7F3;
+  --ivory:#F0EBE3;
+  --line:rgba(44,62,80,0.12);
+  --text:#2C3E50;
+  --text-light:#6B7B8D;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Serif KR',serif;
+  background:var(--warm-white);
+  color:var(--text);
+  line-height:1.7;font-weight:300;
+  overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== NAV ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(250,247,243,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  transition:padding .3s;
+}
+.nav.scrolled{padding:14px 48px;box-shadow:0 2px 20px rgba(44,62,80,.06)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo svg{height:40px;width:40px;flex-shrink:0}
+.nav-logo-info{display:flex;flex-direction:column;gap:1px}
+.nav-logo-name{
+  font-family:'Noto Serif KR',serif;
+  font-size:18px;font-weight:700;letter-spacing:2px;
+  color:var(--charcoal);line-height:1.2;
+}
+.nav-logo-en{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:9px;letter-spacing:4px;font-weight:600;
+  color:var(--brown);text-transform:uppercase;
+  opacity:.8;
+}
+.nav-links{display:flex;gap:36px;align-items:center;list-style:none}
+.nav-links a{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;letter-spacing:2px;font-weight:500;
+  color:var(--text-light);
+  transition:color .3s;text-transform:uppercase;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--olive-dark)}
+.nav-cta{
+  background:var(--charcoal)!important;color:var(--cream)!important;
+  padding:10px 24px!important;letter-spacing:2px!important;
+  transition:background .3s!important;
+}
+.nav-cta:hover{background:var(--olive-dark)!important}
+.nav-toggle{
+  display:none;background:none;border:none;
+  flex-direction:column;gap:5px;cursor:pointer;padding:6px;
+}
+.nav-toggle span{width:22px;height:1.5px;background:var(--charcoal)}
+
+/* ===== UTILITIES ===== */
+.container{max-width:1280px;margin:0 auto;padding:0 48px}
+section{padding:140px 0}
+
+.eyebrow{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:5px;font-weight:600;
+  color:var(--olive);text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:16px;
+}
+.eyebrow::before{
+  content:'';width:32px;height:1px;background:var(--olive);
+}
+.section-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(36px,5vw,64px);
+  line-height:1.15;font-weight:400;
+  color:var(--charcoal);margin-bottom:32px;
+}
+.section-title em{
+  font-family:'DM Serif Display',serif;
+  color:var(--olive);font-style:italic;
+}
+.body-text{
+  font-size:16px;line-height:2;color:var(--text-light);
+  font-weight:300;margin-bottom:20px;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 0 100px;position:relative;
+  background:var(--warm-white);overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,154,110,0.08) 0%,transparent 70%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:-100px;left:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,111,71,0.06) 0%,transparent 70%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:100px;align-items:center;position:relative;z-index:2;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(124,154,110,0.1);
+  border:1px solid rgba(124,154,110,0.3);
+  padding:8px 18px;margin-bottom:32px;
+}
+.hero-badge-dot{
+  width:8px;height:8px;background:var(--olive);
+  border-radius:50%;animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-badge span{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:3px;font-weight:600;
+  color:var(--olive-dark);text-transform:uppercase;
+}
+.hero-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(42px,5.5vw,74px);
+  line-height:1.1;font-weight:400;
+  color:var(--charcoal);margin-bottom:32px;
+}
+.hero-title .accent{color:var(--olive)}
+.hero-title .italic{
+  font-style:italic;color:var(--brown);
+  font-size:.85em;display:block;margin-top:8px;
+}
+.hero-sub{
+  font-size:17px;line-height:1.9;color:var(--text-light);
+  margin-bottom:44px;max-width:560px;font-weight:300;
+}
+.hero-sub strong{color:var(--charcoal);font-weight:500}
+.hero-cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:56px}
+.btn{
+  padding:16px 32px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;letter-spacing:3px;font-weight:600;
+  text-transform:uppercase;
+  transition:all .3s;cursor:pointer;display:inline-block;
+  border:1px solid transparent;
+}
+.btn-dark{background:var(--charcoal);color:var(--cream);border-color:var(--charcoal)}
+.btn-dark:hover{background:var(--olive-dark);border-color:var(--olive-dark)}
+.btn-outline{
+  background:transparent;color:var(--charcoal);
+  border-color:var(--charcoal);
+}
+.btn-outline:hover{background:var(--charcoal);color:var(--cream)}
+.btn-light{background:var(--cream);color:var(--charcoal);border-color:var(--cream)}
+.btn-light:hover{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+
+.hero-stats{
+  display:flex;gap:40px;padding-top:32px;
+  border-top:1px solid var(--line);
+}
+.hero-stat{display:flex;flex-direction:column}
+.hero-stat-num{
+  font-family:'DM Serif Display',serif;
+  font-size:36px;font-style:italic;
+  color:var(--olive);line-height:1;
+}
+.hero-stat-label{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;color:var(--text-light);
+  letter-spacing:1px;margin-top:6px;
+}
+
+/* Hero visual */
+.hero-visual{position:relative}
+.hero-hex{
+  width:100%;max-width:520px;margin:0 auto;
+  position:relative;
+}
+.hero-hex-bg{
+  width:100%;aspect-ratio:1;
+  background:var(--charcoal);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-hex-bg::before{
+  content:'';position:absolute;inset:8px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  border:1px solid rgba(124,154,110,0.3);
+}
+.hero-hex-bg img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:.7;mix-blend-mode:luminosity;
+  filter:sepia(10%);
+}
+.hero-hex-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  color:var(--cream);text-align:center;padding:20%;
+}
+.hero-hex-inner .hex-ll{
+  font-family:Georgia,serif;
+  font-size:80px;font-weight:300;letter-spacing:8px;
+  color:var(--cream);opacity:.9;
+}
+.hero-hex-inner .hex-label{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:6px;
+  color:var(--olive);margin-top:8px;
+}
+.hex-ring{
+  position:absolute;inset:-20px;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  border:1px solid rgba(124,154,110,0.15);
+  animation:hexRotate 20s linear infinite;
+}
+@keyframes hexRotate{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+/* ===== AI SECTION ===== */
+.ai-section{background:var(--charcoal);color:var(--cream);padding:140px 0}
+.ai-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.ai-mockup{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(124,154,110,0.2);
+  padding:40px;position:relative;
+}
+.ai-mockup-header{
+  display:flex;align-items:center;gap:12px;
+  padding-bottom:20px;margin-bottom:20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--olive)}
+.ai-dot:nth-child(2){background:var(--brown)}
+.ai-dot:nth-child(3){background:rgba(255,255,255,0.2)}
+.ai-mockup-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;letter-spacing:3px;color:var(--olive);
+  margin-left:auto;text-transform:uppercase;
+}
+.ai-feature-list{display:grid;gap:20px}
+.ai-feature{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:20px;background:rgba(255,255,255,0.03);
+  border-left:2px solid var(--olive);
+}
+.ai-feature-num{
+  font-family:'DM Serif Display',serif;
+  font-size:24px;font-style:italic;color:var(--olive);
+  line-height:1;min-width:28px;
+}
+.ai-feature h4{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:600;letter-spacing:1px;
+  color:var(--cream);margin-bottom:6px;
+}
+.ai-feature p{font-size:13px;color:rgba(245,240,235,0.65);line-height:1.7}
+.ai-link{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-top:32px;padding:14px 0;
+  border-bottom:1px solid var(--olive);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;letter-spacing:3px;
+  color:var(--olive);text-transform:uppercase;
+  transition:all .3s;
+}
+.ai-link:hover{gap:20px;color:var(--cream)}
+.ai-content .section-title{color:var(--cream)}
+.ai-content .section-title em{color:var(--olive)}
+.ai-content .body-text{color:rgba(245,240,235,0.75)}
+
+/* ===== ABOUT ===== */
+.about{background:var(--ivory)}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:100px;align-items:start;
+}
+.about-image{
+  position:relative;padding:28px;
+}
+.about-image::before{
+  content:'';position:absolute;top:0;left:0;
+  width:60%;height:60%;border:1px solid var(--olive);opacity:.4;
+}
+.about-image-inner{
+  position:relative;z-index:2;
+  background:var(--charcoal);height:580px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:20px;
+  color:var(--cream);
+}
+.about-photo-placeholder{
+  font-family:Georgia,serif;font-size:64px;
+  font-weight:300;letter-spacing:8px;
+  color:var(--cream);opacity:.6;
+}
+.about-photo-name{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:5px;color:var(--olive);
+  text-transform:uppercase;
+}
+.about-caption{
+  position:absolute;bottom:12px;left:40px;right:40px;
+  background:var(--warm-white);padding:16px 20px;
+  z-index:3;display:flex;justify-content:space-between;align-items:center;
+}
+.about-caption-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;letter-spacing:3px;color:var(--olive-dark);
+  text-transform:uppercase;font-weight:600;
+}
+.about-caption-sub{
+  font-size:12px;color:var(--text-light);
+  font-style:italic;font-family:'DM Serif Display',serif;
+}
+
+/* Career timeline */
+.career-timeline{margin-top:60px}
+.career-item{
+  display:flex;gap:20px;padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+.career-year{
+  font-family:'DM Serif Display',serif;
+  font-size:18px;font-style:italic;color:var(--olive);
+  min-width:60px;
+}
+.career-desc{font-size:14px;color:var(--text-light);line-height:1.7}
+.career-desc strong{color:var(--charcoal);font-weight:500}
+
+/* ===== CREDENTIALS ===== */
+.credentials{background:var(--warm-white)}
+.cred-header{text-align:center;margin-bottom:80px}
+.cred-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.cred-card{
+  background:var(--ivory);padding:40px 28px;
+  border:1px solid var(--line);
+  text-align:center;transition:all .4s;
+}
+.cred-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--olive);
+  box-shadow:0 16px 48px rgba(44,62,80,.08);
+}
+.cred-icon{
+  font-family:'DM Serif Display',serif;
+  font-size:36px;font-style:italic;
+  color:var(--olive);margin-bottom:20px;
+}
+.cred-title{
+  font-size:15px;font-weight:500;
+  color:var(--charcoal);margin-bottom:8px;
+}
+.cred-detail{
+  font-size:12px;color:var(--text-light);
+  line-height:1.7;
+}
+.cred-detail em{
+  display:block;margin-top:6px;
+  font-family:'DM Serif Display',serif;
+  font-style:italic;color:var(--brown);
+  font-size:13px;
+}
+
+/* ===== SERVICES ===== */
+.services{background:var(--ivory)}
+.services-header{text-align:center;margin-bottom:80px}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:32px;
+}
+.service-card{
+  background:var(--warm-white);padding:48px 36px;
+  border:1px solid var(--line);
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:100%;height:3px;background:var(--olive);
+  transform:scaleX(0);transition:transform .4s;
+  transform-origin:left;
+}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(44,62,80,.08);
+}
+.service-num{
+  font-family:'DM Serif Display',serif;
+  font-size:48px;font-style:italic;
+  color:var(--olive);opacity:.3;
+  margin-bottom:24px;
+}
+.service-card h3{
+  font-size:20px;font-weight:500;
+  color:var(--charcoal);margin-bottom:16px;
+}
+.service-card h3 em{
+  font-family:'DM Serif Display',serif;
+  color:var(--olive);font-style:italic;
+  font-size:.9em;
+}
+.service-card p{
+  font-size:14px;color:var(--text-light);line-height:1.9;
+}
+
+/* ===== CTA / CONTACT ===== */
+.contact{
+  background:var(--charcoal);color:var(--cream);
+  padding:140px 0;position:relative;overflow:hidden;
+}
+.contact::before{
+  content:'';position:absolute;top:50%;left:50%;
+  width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,154,110,.1) 0%,transparent 70%);
+  transform:translate(-50%,-50%);
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;position:relative;z-index:2;
+}
+.contact-form{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(124,154,110,.15);
+  padding:48px;display:grid;gap:24px;
+}
+.contact-form h3{
+  font-family:'DM Serif Display',serif;
+  font-size:24px;color:var(--cream);margin-bottom:8px;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-field{
+  border-bottom:1px solid rgba(245,240,235,.15);
+  padding-bottom:8px;
+}
+.form-field:focus-within{border-color:var(--olive)}
+.form-field label{
+  display:block;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:10px;letter-spacing:3px;
+  color:var(--olive);text-transform:uppercase;
+  margin-bottom:8px;font-weight:600;
+}
+.form-field input,.form-field textarea,.form-field select{
+  width:100%;border:none;background:transparent;
+  font-size:15px;font-family:'Noto Serif KR',serif;
+  color:var(--cream);padding:4px 0;font-weight:300;
+}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(245,240,235,.3)}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{outline:none}
+.form-field select{
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237C9A6E' stroke-width='1.5'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat:no-repeat;background-position:right center;background-size:16px;
+}
+.form-field select option{background:var(--charcoal);color:var(--cream)}
+.form-field textarea{resize:vertical;min-height:80px}
+.form-submit{
+  width:100%;background:var(--olive);color:var(--cream);
+  padding:18px;border:none;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;letter-spacing:3px;font-weight:600;
+  text-transform:uppercase;cursor:pointer;
+  transition:background .3s;margin-top:12px;
+}
+.form-submit:hover{background:var(--olive-dark)}
+
+.contact-info{padding-top:20px}
+.contact-info .section-title{color:var(--cream)}
+.contact-info .section-title em{color:var(--olive)}
+.info-block{margin-bottom:40px}
+.info-block h4{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:10px;letter-spacing:4px;font-weight:600;
+  color:var(--olive);text-transform:uppercase;margin-bottom:14px;
+}
+.info-block p{font-size:15px;color:rgba(245,240,235,.8);line-height:1.9}
+.info-block a{border-bottom:1px solid transparent;transition:border-color .3s}
+.info-block a:hover{border-bottom-color:var(--olive)}
+.info-block p em{
+  display:block;font-size:12px;color:rgba(245,240,235,.5);
+  margin-top:4px;font-style:italic;
+  font-family:'DM Serif Display',serif;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#1a2530;color:rgba(245,240,235,.6);
+  padding:48px 0;
+}
+.footer-inner{
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:20px;
+}
+.footer-left{font-size:12px;letter-spacing:1px}
+.footer-right{
+  font-size:11px;letter-spacing:1px;
+  color:rgba(245,240,235,.4);
+}
+
+/* ===== FADE ===== */
+.fade-in{
+  opacity:0;transform:translateY(36px);
+  transition:opacity 1s ease,transform 1s ease;
+}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .nav{padding:16px 24px}
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--warm-white);padding:28px;gap:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-toggle{display:flex}
+  .container{padding:0 24px}
+  .nav-logo svg{height:34px;width:34px}
+  .nav-logo-name{font-size:15px;letter-spacing:1px}
+  .nav-logo-en{font-size:8px;letter-spacing:3px}
+  section{padding:80px 0}
+  .hero{padding:100px 0 60px;min-height:auto}
+  .hero-grid{grid-template-columns:1fr;gap:60px}
+  .hero-hex{max-width:360px}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .ai-grid{grid-template-columns:1fr;gap:48px}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .about-image-inner{height:400px}
+  .cred-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .services-grid{grid-template-columns:1fr;gap:20px}
+  .contact-grid{grid-template-columns:1fr;gap:48px}
+  .form-row{grid-template-columns:1fr}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:640px){
+  .hero-stats{flex-direction:column;gap:16px}
+  .hero-stat{flex-direction:row;gap:12px;align-items:baseline}
+  .cred-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="150,10 270,80 270,220 150,290 30,220 30,80" fill="none" stroke="#7C9A6E" stroke-width="8"/>
+      <polygon points="150,40 245,95 245,205 150,260 55,205 55,95" fill="none" stroke="#8B6F47" stroke-width="1.2" opacity=".4"/>
+      <text x="150" y="175" font-family="Georgia,serif" font-size="72" font-weight="300" fill="#2C3E50" text-anchor="middle" letter-spacing="6">LL</text>
+    </svg>
+    <div class="nav-logo-info">
+      <span class="nav-logo-name">레이어랩 건축사사무소</span>
+      <span class="nav-logo-en">LAYERLAB Architecture</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navMenu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#ai">AI Design</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact" class="nav-cta">상담 신청</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>AI + 건축 실무 경험의 융합</span>
+        </div>
+        <h1 class="hero-title">
+          AI로 <span class="accent">설계</span>하고,<br/>
+          <span class="italic">경험으로 완성합니다.</span>
+        </h1>
+        <p class="hero-sub">
+          <strong>레이어랩 건축사사무소</strong>는 자체 개발한 AI 건축설계 앱으로
+          사업성 검토부터 배치·평면·단면까지 빠르게 제안하고,
+          풍부한 실무 경험의 건축사가 직접 설계·감리까지 책임지는
+          새로운 방식의 건축사사무소입니다.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-dark">무료 사업성 상담</a>
+          <a href="#ai" class="btn btn-outline">AI 설계 데모 보기 →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">1993~</span>
+            <span class="hero-stat-label">건축 실무 경력</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">2003</span>
+            <span class="hero-stat-label">년 건축사 취득</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">AI</span>
+            <span class="hero-stat-label">Archi-Scan 자체 개발</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-hex">
+          <div class="hero-hex-bg">
+            <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900&q=80" alt="Architecture" />
+            <div class="hero-hex-inner">
+              <span class="hex-ll">LL</span>
+              <span class="hex-label">LAYERLAB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section class="ai-section" id="ai">
+  <div class="container">
+    <div class="ai-grid">
+      <div class="ai-mockup fade-in">
+        <div class="ai-mockup-header">
+          <span class="ai-dot"></span><span class="ai-dot"></span><span class="ai-dot"></span>
+          <span class="ai-mockup-title">Archi-Scan v2</span>
+        </div>
+        <div class="ai-feature-list">
+          <div class="ai-feature">
+            <span class="ai-feature-num">01</span>
+            <div>
+              <h4>대지 주소 입력 → 즉시 분석</h4>
+              <p>대지 주소만 입력하면 지적도 기반으로 용도지역·지구를 자동 검토합니다.</p>
+            </div>
+          </div>
+          <div class="ai-feature">
+            <span class="ai-feature-num">02</span>
+            <div>
+              <h4>건폐율 · 용적률 · 일조권 · 사선제한 자동 계산</h4>
+              <p>법규 기반으로 최대 건축 가능 면적, 층수, 이격거리를 산출합니다.</p>
+            </div>
+          </div>
+          <div class="ai-feature">
+            <span class="ai-feature-num">03</span>
+            <div>
+              <h4>3가지 배치·평면·단면 대안 자동 생성</h4>
+              <p>AI가 최적의 배치도, 평면도, 단면도 3가지 대안을 즉시 제시합니다.</p>
+            </div>
+          </div>
+          <div class="ai-feature">
+            <span class="ai-feature-num">04</span>
+            <div>
+              <h4>예상 공사비 · 설계비 즉시 산출</h4>
+              <p>규모와 마감 수준에 따른 건축비와 평당 설계비를 바로 확인합니다.</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://v0-archi-scan-layout-generator.vercel.app/" target="_blank" class="ai-link">
+          Archi-Scan 앱 바로가기 <span>→</span>
+        </a>
+      </div>
+      <div class="ai-content fade-in">
+        <p class="eyebrow" style="color:var(--olive)"><span style="background:var(--olive)"></span>AI-Powered Architecture</p>
+        <h2 class="section-title">
+          주소 하나로<br/>
+          <em>사업성 검토</em>가<br/>
+          완성됩니다.
+        </h2>
+        <p class="body-text">
+          건축주와 첫 미팅에서 가장 중요한 것은 "이 땅에 어떤 건물을 올릴 수 있는가"입니다.
+          레이어랩은 자체 개발한 <strong style="color:var(--olive)">Archi-Scan</strong>으로
+          대지 주소 입력만으로 용도지역·건폐율·용적률·사선제한·일조권까지 자동 분석하고,
+          3가지 배치·평면 대안을 즉시 생성합니다.
+        </p>
+        <p class="body-text">
+          AI가 빠른 분석을 담당하고, 건축사 김수연이
+          법규 해석과 설계 품질을 직접 책임집니다.
+          <em style="color:var(--olive)">속도와 정확성, 두 가지 모두를 놓치지 않습니다.</em>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image fade-in">
+        <div class="about-image-inner">
+          <span class="about-photo-placeholder">KSY</span>
+          <span class="about-photo-name">Kim Su Yeon · Architect</span>
+        </div>
+        <div class="about-caption">
+          <span class="about-caption-title">대표 건축사</span>
+          <span class="about-caption-sub">Since 1993</span>
+        </div>
+      </div>
+      <div class="fade-in">
+        <p class="eyebrow">About the Architect</p>
+        <h2 class="section-title">
+          현장에서<br/>
+          <em>쌓아온 신뢰.</em>
+        </h2>
+        <p class="body-text">
+          김수연 건축사는 1993년부터
+          종합건축사사무소 금성삼방, 영풍명, 프라임 등 주요 설계사무소에서 실무를 쌓으며
+          <strong>강남구민회관</strong>, <strong>아크로비스타</strong>, <strong>도로종합기술연구원</strong>, <strong>호텔</strong> 등
+          공공시설, 대형 주거단지, 연구시설, 숙박시설에 이르는 다양한 프로젝트 설계에 참여했습니다.
+          2003년 건축사 자격을 취득하고 자신의 사무소를 개업했으며,
+          2008년 연세대학교 공학대학원에서 건축공학 석사학위를 받았습니다.
+        </p>
+        <p class="body-text">
+          이후 위너스 건축사사무소, 길플러스 건축사사무소, (주)건축사사무소 대륜 등에서
+          다양한 규모의 프로젝트를 수행해왔으며,
+          2026년 4월 <strong>레이어랩 건축사사무소</strong>를 설립하여
+          AI 기술과 건축 실무의 융합이라는 새로운 도전을 시작했습니다.
+        </p>
+        <div class="career-timeline">
+          <div class="career-item">
+            <span class="career-year">1993</span>
+            <span class="career-desc"><strong>건축 실무 시작</strong> · 금성삼방, 영풍명, 프라임 등 종합건축사사무소</span>
+          </div>
+          <div class="career-item">
+            <span class="career-year">2003</span>
+            <span class="career-desc"><strong>건축사 자격 취득</strong> (제14021호) · 김수연 건축사사무소 개업</span>
+          </div>
+          <div class="career-item">
+            <span class="career-year">2004</span>
+            <span class="career-desc"><strong>강남구민회관 설계 참여</strong> · 공공시설 설계 경험</span>
+          </div>
+          <div class="career-item">
+            <span class="career-year">—</span>
+            <span class="career-desc"><strong>아크로비스타 설계 참여</strong> · 대형 주거 복합단지 (A·B·C동) 설계</span>
+          </div>
+          <div class="career-item">
+            <span class="career-year">—</span>
+            <span class="career-desc"><strong>서초동 프로젝트</strong> · 서초구 서초동 1685-3,5번지 건축 설계</span>
+          </div>
+          <div class="career-item">
+            <span class="career-year">—</span>
+            <span class="career-desc"><strong>호텔 설계 참여</strong> · 배치·평면·단면 설계 (3가지 배치 대안 검토)</span>
+          </div>
+          <div class="career-item">
+            <span class="career-year">2008</span>
+            <span class="career-desc"><strong>연세대 공학대학원</strong> 건축공학 석사</span>
+          </div>
+          <div class="career-item">
+            <span class="career-year">2026</span>
+            <span class="career-desc"><strong>레이어랩 건축사사무소 설립</strong> · AI 건축설계 앱 Archi-Scan 개발</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="credentials">
+  <div class="container">
+    <div class="cred-header fade-in">
+      <p class="eyebrow" style="justify-content:center">Credentials</p>
+      <h2 class="section-title center">공식 <em>자격</em> 및 등록</h2>
+    </div>
+    <div class="cred-grid">
+      <div class="cred-card fade-in">
+        <div class="cred-icon">建</div>
+        <div class="cred-title">건축사 자격증</div>
+        <div class="cred-detail">
+          제 14021호<br/>2003년 1월 24일 취득
+          <em>건설교통부장관</em>
+        </div>
+      </div>
+      <div class="cred-card fade-in">
+        <div class="cred-icon">登</div>
+        <div class="cred-title">건축사 자격등록증</div>
+        <div class="cred-detail">
+          등록번호 14890<br/>대한건축사협회
+          <em>건축사법 제18조</em>
+        </div>
+      </div>
+      <div class="cred-card fade-in">
+        <div class="cred-icon">會</div>
+        <div class="cred-title">대한건축사협회 정회원</div>
+        <div class="cred-detail">
+          회원번호 M1-20710<br/>자격번호 14021
+          <em>KIRA Member</em>
+        </div>
+      </div>
+      <div class="cred-card fade-in">
+        <div class="cred-icon">所</div>
+        <div class="cred-title">건축사사무소 개설신고</div>
+        <div class="cred-detail">
+          성북구-건축사사무소-278호<br/>2026.04.16 개설
+          <em>레이어랩 건축사사무소</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background:var(--charcoal);color:var(--cream);padding:120px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:80px" class="fade-in">
+      <p class="eyebrow" style="justify-content:center;color:var(--olive)">Portfolio</p>
+      <h2 class="section-title" style="color:var(--cream)">주요 참여 <em>프로젝트</em></h2>
+      <p style="font-size:16px;color:rgba(245,240,235,.65);max-width:700px;margin:0 auto;line-height:1.9">
+        공공시설, 대형 주거단지, 오피스, 연구시설 등 다양한 유형과 규모의 프로젝트에 참여하며 쌓아온 설계 경험입니다.
+      </p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <style>
+      .pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .pf-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:#1a2836}
+      .pf-card.tall{grid-row:span 2;aspect-ratio:auto}
+      .pf-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease,filter .6s;filter:saturate(.85)}
+      .pf-card:hover img{transform:scale(1.06);filter:saturate(1)}
+      .pf-overlay{
+        position:absolute;inset:0;
+        background:linear-gradient(0deg,rgba(26,40,54,.9) 0%,rgba(26,40,54,.1) 50%,transparent 100%);
+        padding:28px;display:flex;flex-direction:column;justify-content:flex-end;
+        opacity:0;transition:opacity .4s;
+      }
+      .pf-card:hover .pf-overlay{opacity:1}
+      .pf-overlay h4{
+        font-family:'DM Serif Display',serif;font-size:22px;
+        color:var(--cream);font-weight:400;margin-bottom:8px;
+      }
+      .pf-overlay h4 em{color:var(--olive);font-style:italic;font-size:.85em}
+      .pf-overlay p{font-size:12px;color:rgba(245,240,235,.7);letter-spacing:1px;line-height:1.6}
+      .pf-tag{
+        position:absolute;top:16px;left:16px;
+        background:rgba(26,40,54,.7);backdrop-filter:blur(6px);
+        padding:6px 14px;
+        font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;
+        letter-spacing:3px;color:var(--olive);text-transform:uppercase;font-weight:600;
+      }
+      @media(max-width:900px){
+        .pf-grid{grid-template-columns:1fr 1fr;gap:12px}
+        .pf-card.tall{grid-row:span 1;aspect-ratio:4/3}
+        .pf-overlay{opacity:1}
+      }
+      @media(max-width:600px){.pf-grid{grid-template-columns:1fr}}
+    </style>
+
+    <div class="pf-grid">
+      <div class="pf-card tall fade-in">
+        <img src="images/Bangi.JPG" alt="방이동 고층 복합건물" />
+        <span class="pf-tag">Office / Mixed-use</span>
+        <div class="pf-overlay">
+          <h4>방이동 고층 복합건물 <em>Bangi Tower</em></h4>
+          <p>서울 송파구 · 고층 오피스/주상복합 · 투시도</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/banghak.JPG" alt="방학동 아파트 단지" />
+        <span class="pf-tag">Residential Complex</span>
+        <div class="pf-overlay">
+          <h4>방학동 아파트 단지 <em>Banghak Apt.</em></h4>
+          <p>대규모 하천변 아파트 단지 · 다동 구성 · 조감도</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/dobong.JPG" alt="도봉구 공공청사" />
+        <span class="pf-tag">Public Facility</span>
+        <div class="pf-overlay">
+          <h4>도봉구 공공청사 <em>Dobong Civic</em></h4>
+          <p>고층 공공청사 · 복합 문화시설 · 조감도</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/doroyun.JPG" alt="도로종합기술연구원 연구소동" />
+        <span class="pf-tag">Research Facility</span>
+        <div class="pf-overlay">
+          <h4>도로종합기술연구원 <em>연구소동</em></h4>
+          <p>현상설계 · 연구시설 · Research Building</p>
+        </div>
+      </div>
+
+      <div class="pf-card tall fade-in">
+        <img src="images/oksu.JPG" alt="옥수동 고층 주거" />
+        <span class="pf-tag">High-rise Residential</span>
+        <div class="pf-overlay">
+          <h4>옥수동 고층 주거 <em>Oksu Tower</em></h4>
+          <p>서울 성동구 · 고층 주거/오피스 · 투시도</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/dorodae.JPG" alt="도로종합기술연구원 대학원동" />
+        <span class="pf-tag">Education</span>
+        <div class="pf-overlay">
+          <h4>도로종합기술연구원 <em>대학원동</em></h4>
+          <p>현상설계 · 교육·연구 시설 · Graduate Building</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/doroche.JPG" alt="도로종합기술연구원 체육관동" />
+        <span class="pf-tag">Sports</span>
+        <div class="pf-overlay">
+          <h4>도로종합기술연구원 <em>체육관동</em></h4>
+          <p>현상설계 · 체육시설 · Gymnasium</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/dorohoo.JPG" alt="도로종합기술연구원 후생동" />
+        <span class="pf-tag">Welfare</span>
+        <div class="pf-overlay">
+          <h4>도로종합기술연구원 <em>후생동</em></h4>
+          <p>현상설계 · 복지시설 · Welfare Building</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/Bangi1.JPG" alt="방이동 준공사진" />
+        <span class="pf-tag">Completed</span>
+        <div class="pf-overlay">
+          <h4>방이동 복합건물 <em>준공</em></h4>
+          <p>서울 송파구 · 실제 준공 사진</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/hit.JPG" alt="고층 주거 건물" />
+        <span class="pf-tag">High-rise</span>
+        <div class="pf-overlay">
+          <h4>고층 주거 프로젝트 <em>Hit Tower</em></h4>
+          <p>고층 주거/오피스 · 투시도</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/chyung.JPG" alt="복합단지 모형" />
+        <span class="pf-tag">Master Plan</span>
+        <div class="pf-overlay">
+          <h4>대형 복합단지 <em>마스터플랜</em></h4>
+          <p>다동 구성 복합 주거단지 · 건축 모형</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/mapo3-6.JPG" alt="마포 공공시설" />
+        <span class="pf-tag">Public</span>
+        <div class="pf-overlay">
+          <h4>마포 3-6구역 <em>공공시설</em></h4>
+          <p>마포구 · 공공시설 · 조감도</p>
+        </div>
+      </div>
+
+      <div class="pf-card tall fade-in">
+        <img src="images/per_fj.JPG" alt="공공시설 조감도" />
+        <span class="pf-tag">Public / Institutional</span>
+        <div class="pf-overlay">
+          <h4>공공시설 프로젝트 <em>조감도</em></h4>
+          <p>경사지 공공시설 · 5~6층 규모 · 합성 조감도</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/cut01_fj.JPG" alt="공공시설 3D 뷰 1" />
+        <span class="pf-tag">3D Rendering</span>
+        <div class="pf-overlay">
+          <h4>공공시설 <em>3D Bird's-eye</em></h4>
+          <p>경사지 대응 설계 · 조경 배치 · 3D 렌더링</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/cut02_fj.JPG" alt="공공시설 3D 뷰 2" />
+        <span class="pf-tag">3D Rendering</span>
+        <div class="pf-overlay">
+          <h4>공공시설 <em>정면 투시</em></h4>
+          <p>커튼월 + 석재 마감 · 주출입구 캐노피 · 3D 렌더링</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/cut03_fj.JPG" alt="공공시설 3D 뷰 3" />
+        <span class="pf-tag">3D Rendering</span>
+        <div class="pf-overlay">
+          <h4>공공시설 <em>전면부</em></h4>
+          <p>광장 설계 · 외부공간 계획 · 3D 렌더링</p>
+        </div>
+      </div>
+
+      <div class="pf-card fade-in">
+        <img src="images/TRAFMAP.JPG" alt="서초동 위치도" />
+        <span class="pf-tag">Site Analysis</span>
+        <div class="pf-overlay">
+          <h4>서초동 프로젝트 <em>위치도</em></h4>
+          <p>서초구 서초동 1685-3,5번지 · 대지 분석 · 위치도</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary stats -->
+    <div style="display:flex;justify-content:center;gap:60px;margin-top:80px;padding-top:48px;border-top:1px solid rgba(245,240,235,.1);flex-wrap:wrap" class="fade-in">
+      <div style="text-align:center">
+        <span style="font-family:'DM Serif Display',serif;font-size:48px;font-style:italic;color:var(--olive);display:block;line-height:1">1993~</span>
+        <span style="font-size:12px;color:rgba(245,240,235,.5);letter-spacing:2px;margin-top:8px;display:block;text-transform:uppercase">Since</span>
+      </div>
+      <div style="text-align:center">
+        <span style="font-family:'DM Serif Display',serif;font-size:48px;font-style:italic;color:var(--olive);display:block;line-height:1">5+</span>
+        <span style="font-size:12px;color:rgba(245,240,235,.5);letter-spacing:2px;margin-top:8px;display:block;text-transform:uppercase">Project Categories</span>
+      </div>
+      <div style="text-align:center">
+        <span style="font-family:'DM Serif Display',serif;font-size:48px;font-style:italic;color:var(--olive);display:block;line-height:1">AI</span>
+        <span style="font-size:12px;color:rgba(245,240,235,.5);letter-spacing:2px;margin-top:8px;display:block;text-transform:uppercase">Archi-Scan Powered</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header fade-in">
+      <p class="eyebrow" style="justify-content:center">Services</p>
+      <h2 class="section-title center">업무 <em>영역</em></h2>
+      <p class="body-text" style="text-align:center;max-width:700px;margin:0 auto">
+        AI 사업성 검토부터 설계, 인허가, 시공 감리까지 — 건축 프로젝트의 전 과정을 원스톱으로 책임집니다.
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-num">01</div>
+        <h3>AI 사업성 <em>검토</em></h3>
+        <p>
+          Archi-Scan으로 대지 분석, 법규 검토, 건축 가능 규모 산출,
+          3가지 배치·평면 대안 생성, 예상 공사비까지 — 빠르고 정확한 사업성 검토를 제공합니다.
+        </p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-num">02</div>
+        <h3>건축 <em>설계</em></h3>
+        <p>
+          단독주택, 다세대·다가구, 근린생활시설, 상업시설, 리모델링 등
+          다양한 건축물의 기본설계부터 실시설계까지 수행합니다.
+        </p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-num">03</div>
+        <h3>인허가 <em>대행</em></h3>
+        <p>
+          건축 허가, 착공 신고, 사용승인까지 인허가 전 과정을 대행합니다.
+          풍부한 실무에서 축적한 법규 해석 노하우로 빠르고 확실하게 처리합니다.
+        </p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-num">04</div>
+        <h3>시공 <em>감리</em></h3>
+        <p>
+          건축물 안전점검 교육, 해체공사 감리교육을 이수한 전문 감리 역량으로
+          설계 의도대로 시공이 이루어지는지 철저히 확인합니다.
+        </p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-num">05</div>
+        <h3>건축 <em>컨설팅</em></h3>
+        <p>
+          토지 매입 전 사업성 검토, 최적 건축 규모 산정,
+          투자 수익률 분석까지 — 건축주의 의사결정을 돕는 전문 상담을 제공합니다.
+        </p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-num">06</div>
+        <h3>해체공사 <em>감리</em></h3>
+        <p>
+          건축물관리법에 따른 해체공사 감리교육을 이수 (2026.03)하여
+          해체공사 감리 업무를 수행할 수 있는 공인 자격을 보유합니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <p class="eyebrow" style="color:var(--olive)">Contact</p>
+        <h2 class="section-title">
+          AI로 먼저<br/>
+          <em>사업성을 확인</em>해보세요.
+        </h2>
+        <p class="body-text" style="color:rgba(245,240,235,.75)">
+          땅 주소만 알려주시면, Archi-Scan으로 즉시 사업성 검토 결과를 보여드립니다.
+          건축사가 직접 상담하며, 상담료는 무료입니다.
+        </p>
+
+        <div class="info-block">
+          <h4>Studio</h4>
+          <p>
+            서울특별시 성북구<br/>보국문로 95, 283호 (정릉동)
+            <em>레이어랩 건축사사무소</em>
+          </p>
+        </div>
+        <div class="info-block">
+          <h4>Contact</h4>
+          <p>
+            <a href="tel:010-4110-6486">010-4110-6486</a>
+            <em>대표 건축사 직통</em>
+          </p>
+        </div>
+        <div class="info-block">
+          <h4>Email</h4>
+          <p><a href="mailto:any00815@gmail.com">any00815@gmail.com</a></p>
+        </div>
+        <div class="info-block">
+          <h4>AI Design Tool</h4>
+          <p><a href="https://v0-archi-scan-layout-generator.vercel.app/" target="_blank" style="color:var(--olive);border-bottom:1px solid var(--olive)">Archi-Scan 바로가기 →</a></p>
+        </div>
+      </div>
+
+      <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+        <h3>무료 <em style="color:var(--olive)">사업성 상담</em> 신청</h3>
+        <p style="font-size:13px;color:rgba(245,240,235,.5);margin-bottom:8px">
+          대지 주소를 알려주시면 AI로 즉시 분석해드립니다.
+        </p>
+        <div class="form-row">
+          <div class="form-field">
+            <label>성함 *</label>
+            <input type="text" required placeholder="홍길동" />
+          </div>
+          <div class="form-field">
+            <label>연락처 *</label>
+            <input type="tel" required placeholder="010-0000-0000" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>이메일</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-field">
+          <label>프로젝트 유형</label>
+          <select>
+            <option value="">선택해주세요</option>
+            <option>단독주택 신축</option>
+            <option>다세대·다가구 신축</option>
+            <option>근린생활시설</option>
+            <option>상업시설</option>
+            <option>리모델링</option>
+            <option>사업성 검토만</option>
+            <option>기타</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>대지 주소 (선택)</label>
+          <input type="text" placeholder="예: 서울시 성북구 정릉동 123-4" />
+        </div>
+        <div class="form-field">
+          <label>문의 내용</label>
+          <textarea placeholder="프로젝트 개요, 궁금한 점 등을 자유롭게 적어주세요." rows="3"></textarea>
+        </div>
+        <button type="submit" class="form-submit">무료 상담 신청 →</button>
+        <p style="font-size:11px;color:rgba(245,240,235,.35);text-align:center;margin-top:-4px">
+          건축사가 직접 연락드립니다 · 상담 무료
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        © 2026 레이어랩 건축사사무소 LAYERLAB. All rights reserved.
+      </div>
+      <div class="footer-right">
+        대표 김수연 · 건축사 제14021호 · 사업자등록번호 275-01-04188
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+});
+
+// Mobile toggle
+document.getElementById('navToggle').addEventListener('click',()=>{
+  document.getElementById('navMenu').classList.toggle('open');
+});
+
+// Fade in
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Form
+function handleSubmit(e){
+  e.preventDefault();
+  alert('상담 신청이 접수되었습니다.\n건축사 김수연이 직접 연락드리겠습니다.\n\n감사합니다.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>
